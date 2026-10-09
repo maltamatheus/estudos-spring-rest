@@ -10,12 +10,4 @@ import java.util.List;
 @RequestMapping("/listas")
 public class ListasController {
 
-    @GetMapping("/ordem-alfabetica")
-    public ResponseEntity<List<String>> retornaListaOrdenada(@RequestBody List<String> list){
-        List<String> lista = list;
-
-        Collections.sort(lista);
-
-        return ResponseEntity.ok(lista);
-    }
 }
