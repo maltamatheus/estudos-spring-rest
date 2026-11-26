@@ -2,9 +2,7 @@ package br.com.estudos.arquitetura.modelagem;
 
 import br.com.estudos.arquitetura.enums.EnumValidationErrorMessages;
 import br.com.estudos.arquitetura.modelagem.exceptions.CustomerArchivedException;
-import br.com.estudos.arquitetura.modelagem.valueobject.CustomerId;
-import br.com.estudos.arquitetura.modelagem.valueobject.FullName;
-import br.com.estudos.arquitetura.modelagem.valueobject.LoyaltyPoints;
+import br.com.estudos.arquitetura.modelagem.valueobject.*;
 import br.com.estudos.arquitetura.validators.FieldValidations;
 import lombok.Getter;
 import lombok.ToString;
@@ -19,10 +17,10 @@ import java.util.UUID;
 public class Customer {
     private CustomerId id;
     private FullName fullName;
-    private LocalDate birthDate;
-    private String email;
-    private String phone;
-    private String document;
+    private BirthDate birthDate;
+    private Email email;
+    private Phone phone;
+    private Document document;
     private Boolean promotionNotificationsAllowed;
     private Boolean archived;
     private OffsetDateTime registeredAt;
@@ -32,10 +30,10 @@ public class Customer {
     // Construtor de Customer com informações mínimas para o negócio
     public Customer(CustomerId id,
                     FullName fullName,
-                    LocalDate birthDate,
-                    String email,
-                    String phone,
-                    String document,
+                    BirthDate birthDate,
+                    Email email,
+                    Phone phone,
+                    Document document,
                     Boolean promotionNotificationsAllowed,
                     OffsetDateTime registeredAt) {
         this.setId(id);
@@ -53,17 +51,16 @@ public class Customer {
     // Criado utilizando todas as propriedades para poder ser customizado posteriormente
     public Customer(CustomerId id,
                     FullName fullName,
-                    LocalDate birthDate,
-                    String email,
-                    String phone,
-                    String document,
+                    BirthDate birthDate,
+                    Email email,
+                    Phone phone,
+                    Document document,
                     Boolean promotionNotificationsAllowed,
                     Boolean archived,
                     OffsetDateTime registeredAt,
                     OffsetDateTime archivedAt,
                     LoyaltyPoints loyaltyPoints) {
         this.setId(id);
-        this.setArchived(archived);
         this.setFullName(fullName);
         this.setBirthDate(birthDate);
         this.setEmail(email);
@@ -71,8 +68,9 @@ public class Customer {
         this.setDocument(document);
         this.setPromotionNotificationsAllowed(promotionNotificationsAllowed);
         this.setRegisteredAt(registeredAt);
-        this.setArchivedAt(archivedAt);
         this.setLoyaltyPoints(loyaltyPoints);
+        this.setArchived(archived);
+        this.setArchivedAt(archivedAt);
     }
 
     public void addLoyaltyPoints(LoyaltyPoints loyaltyPointsAdded){
@@ -83,10 +81,10 @@ public class Customer {
         verifyIfChangeable();
         this.setArchivedAt(OffsetDateTime.now());
         this.setFullName(new FullName("Anonymous","Anonymous"));
-        this.setPhone("000-000-0000");
-        this.setDocument("000-00-0000");
-        this.setEmail(UUID.randomUUID()+"@anonymous.com");
-        this.setBirthDate(null);
+        this.setPhone(new Phone("000-000-0000"));
+        this.setDocument(new Document("000-00-0000"));
+        this.setEmail(new Email(UUID.randomUUID()+"@anonymous.com"));
+        this.setBirthDate(new BirthDate(LocalDate.of(1900,01,01)));
         this.setArchived(true);
     }
 
@@ -102,11 +100,11 @@ public class Customer {
         verifyIfChangeable();
         this.setFullName(newFullName);
     }
-    public void changeEmail(String newEmail){
+    public void changeEmail(Email newEmail){
         verifyIfChangeable();
         this.setEmail(newEmail);
     }
-    public void changePhone(String newPhone){
+    public void changePhone(Phone newPhone){
         verifyIfChangeable();
         this.setPhone(newPhone);
     }
@@ -122,33 +120,23 @@ public class Customer {
         this.fullName = fullName;
     }
 
-    private void setBirthDate(LocalDate birthDate) {
+    private void setBirthDate(BirthDate birthDate) {
         verifyIfChangeable();
-        if (birthDate == null){
-            this.birthDate = null;
-            return;
-        }
-
-        if (birthDate.isAfter(LocalDate.now())){
-            throw new IllegalArgumentException();
-        }
         this.birthDate = birthDate;
     }
 
-    private void setEmail(String email) {
-        FieldValidations.validateEmail(email, EnumValidationErrorMessages.INVALID_EMAIL.getErrorMessage());
+    private void setEmail(Email email) {
+        verifyIfChangeable();
         this.email = email;
     }
 
-    private void setPhone(String phone) {
+    private void setPhone(Phone phone) {
         verifyIfChangeable();
-        Objects.requireNonNull(phone);
         this.phone = phone;
     }
 
-    private void setDocument(String document) {
+    private void setDocument(Document document) {
         verifyIfChangeable();
-        Objects.requireNonNull(document);
         this.document = document;
     }
 
@@ -176,7 +164,7 @@ public class Customer {
         this.loyaltyPoints = loyaltyPoints;
     }
     private void verifyIfChangeable() {
-        if(this.archived){
+        if(this.archived != null && this.archived){
             throw new CustomerArchivedException();
         }
     }

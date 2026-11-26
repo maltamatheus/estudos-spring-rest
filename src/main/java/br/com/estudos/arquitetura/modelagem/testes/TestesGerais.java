@@ -1,8 +1,7 @@
 package br.com.estudos.arquitetura.modelagem.testes;
 
 import br.com.estudos.arquitetura.modelagem.Customer;
-import br.com.estudos.arquitetura.modelagem.valueobject.CustomerId;
-import br.com.estudos.arquitetura.modelagem.valueobject.FullName;
+import br.com.estudos.arquitetura.modelagem.valueobject.*;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -13,10 +12,10 @@ public class TestesGerais {
         Customer customer = new Customer(
                 new CustomerId(),
                 new FullName("Matheus","Malta"),
-                LocalDate.of(1980,6,26),
-                "maltamatheus@gmail.com",
-                "11981332765",
-                "307031081",
+                new BirthDate(LocalDate.of(1980,6,26)),
+                new Email("maltamatheus@gmail.com"),
+                new Phone("11981332765"),
+                new Document("307031081"),
                 true,
                 OffsetDateTime.now()
         );
