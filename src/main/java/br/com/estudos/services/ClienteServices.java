@@ -2,6 +2,7 @@ package br.com.estudos.services;
 
 import br.com.estudos.domains.Cliente;
 import br.com.estudos.domains.dto.request.ClienteDto;
+import br.com.estudos.domains.mappers.ClienteMapper;
 import br.com.estudos.repositories.ClienteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ public class ClienteServices {
     private ClienteMapper clienteMapper;
 
     public Cliente criarCliente(ClienteDto dto){
-        return salvar(dtoToEntity(dto));
+        return salvar(clienteMapper.toEntity(dto));
     }
 
     private Cliente salvar(Cliente cliente){

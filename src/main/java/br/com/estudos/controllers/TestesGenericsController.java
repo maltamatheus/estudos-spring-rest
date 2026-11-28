@@ -27,8 +27,8 @@ public class TestesGenericsController {
         return TrabalhandoComGenerics.retornaProduto(estoque);
     }
 
-    @PostMapping("/obter-produto")
-    public Produto obterProduto(@RequestBody ProdutoDTO dto){
-        return produtoMapper.toProduto()
-    }
+//    @PostMapping("/obter-produto")
+//    public Produto obterProduto(@RequestBody ProdutoDTO dto){
+//        return produtoMapper.toProduto()
+//    }
 }

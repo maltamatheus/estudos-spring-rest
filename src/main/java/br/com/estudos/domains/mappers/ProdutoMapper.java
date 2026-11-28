@@ -1,5 +1,6 @@
 package br.com.estudos.domains.mappers;
 
+import br.com.estudos.domains.Produto;
 import br.com.estudos.domains.dto.ProdutoDTO;
 import br.com.estudos.domains.enums.EnumTipoProduto;
 import br.com.estudos.domains.generics.enums.EnumTipoDocumento;
