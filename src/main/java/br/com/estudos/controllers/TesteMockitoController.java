@@ -18,6 +18,7 @@ public class TesteMockitoController {
 
     @GetMapping("/ache-pelo-id/{id}")
     public ResponseEntity<TesteMockitoEntity> achandoPeloId(@PathVariable Long id){
-        return ResponseEntity.ok(service.achePeloId(id));
+        TesteMockitoEntity retorno = service.achePeloId(id);
+        return ResponseEntity.ok(retorno);
     }
 }

@@ -10,12 +10,18 @@ public class TesteMockitoService {
     @Autowired
     private TestesMockitoRepository repository;
 
-    public boolean chamou = true;
+    public boolean chamou;
 
     public TesteMockitoEntity achePeloId(Long id){
-        System.out.println("Chamou a service");
         this.chamou = true;
         TesteMockitoEntity teste = repository.achePeloId(id);
         return teste;
+    }
+
+    public TesteMockitoEntity criar(TesteMockitoEntity entity){
+        System.out.println("Passou pelo método");
+        this.chamou = true;
+        TesteMockitoEntity novo = repository.save(entity);
+        return novo;
     }
 }
